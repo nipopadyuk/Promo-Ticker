@@ -1,0 +1,92 @@
+/* Reset pre tag styles when it contains promo-ticker */
+pre:has(.promo-ticker) {
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+	outline: none !important;
+}
+
+pre .promo-ticker,
+pre > .promo-ticker {
+	margin: 0;
+	padding: 0;
+	border: none;
+	background: none;
+	display: block;
+}
+
+/* Ensure parent containers don't overflow */
+.promo-ticker {
+	--promoTickerDuration: 20s; /* overridden inline */
+	--promoTickerDirection: normal; /* or reverse */
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	overflow: hidden;
+	overflow-x: clip;
+	position: relative;
+	margin: 0;
+	padding: 0;
+	border: none;
+}
+
+.promo-ticker a {
+	color: var(--promoTickerLink, #ffd700);
+	text-decoration: none;
+}
+
+.promo-ticker__mask {
+	overflow: hidden;
+	overflow-x: clip;
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	position: relative;
+}
+
+.promo-ticker__track {
+	display: inline-flex;
+	white-space: nowrap;
+	will-change: transform;
+	animation: promoTickerScroll var(--promoTickerDuration) linear infinite;
+	animation-direction: var(--promoTickerDirection);
+	gap: 2rem;
+	padding-block: 0.5rem;
+	box-sizing: border-box;
+	min-width: 0;
+}
+
+/* Pause on hover variant */
+.promo-ticker.promo-ticker--pause:hover .promo-ticker__track {
+	animation-play-state: paused;
+}
+
+.promo-ticker__content {
+	display: inline-flex;
+	align-items: center;
+	gap: 2rem;
+	flex-shrink: 0;
+}
+
+.promo-ticker__item {
+	display: inline-flex;
+	align-items: center;
+}
+
+.promo-ticker__sep {
+	opacity: 0.7;
+}
+
+@keyframes promoTickerScroll {
+	0% {
+		transform: translateX(0);
+	}
+	100% {
+		transform: translateX(-50%);
+	}
+}
+
+
